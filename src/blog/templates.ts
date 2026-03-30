@@ -119,7 +119,7 @@ export function renderIndex(posts: Post[], config: SiteConfig): string {
   const items = posts.map(p => `
     <li>
       <h2><a href="/posts/${escHtml(p.slug)}/">${escHtml(p.title)}</a></h2>
-      <div class="meta">${formatDate(p.date)}</div>
+      <div class="meta">${formatDate(p.date)} · ${p.readingTime} min read</div>
       ${p.description ? `<p class="description">${escHtml(p.description)}</p>` : ""}
       <div class="tags">${renderTagLinks(p.tags)}</div>
     </li>`).join("\n");
@@ -133,7 +133,7 @@ export function renderPost(post: Post, config: SiteConfig): string {
     <a class="back" href="/">← All posts</a>
     <article>
       <h1>${escHtml(post.title)}</h1>
-      <div class="meta">${formatDate(post.date)}</div>
+      <div class="meta">${formatDate(post.date)} · ${post.readingTime} min read</div>
       <div class="tags" style="margin-bottom:1.5rem">${renderTagLinks(post.tags)}</div>
       <div class="body">${post.content}</div>
     </article>`;
@@ -144,7 +144,7 @@ export function renderTag(tag: string, posts: Post[], config: SiteConfig): strin
   const items = posts.map(p => `
     <li>
       <h2><a href="/posts/${escHtml(p.slug)}/">${escHtml(p.title)}</a></h2>
-      <div class="meta">${formatDate(p.date)}</div>
+      <div class="meta">${formatDate(p.date)} · ${p.readingTime} min read</div>
       ${p.description ? `<p class="description">${escHtml(p.description)}</p>` : ""}
     </li>`).join("\n");
 

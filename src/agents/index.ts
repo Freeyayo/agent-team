@@ -55,7 +55,6 @@ Be specific when passing instructions to subagents — include relevant file pat
   for await (const message of query({
     prompt: orchestratorPrompt,
     options: {
-      model: "claude-opus-4-6",
       cwd: PROJECT_ROOT,
       allowedTools: ["Read", "Glob", "Grep", "Agent"],
       permissionMode: "acceptEdits",

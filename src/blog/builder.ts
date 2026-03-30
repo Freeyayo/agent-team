@@ -26,6 +26,12 @@ function writeFile(filePath: string, content: string): void {
   console.log(`  wrote ${path.relative(ROOT, filePath)}`);
 }
 
+function calculateReadingTime(rawContent: string): number {
+  const words = rawContent.trim().split(/\s+/).filter(w => w.length > 0);
+  const minutes = Math.ceil(words.length / 200);
+  return Math.max(1, minutes);
+}
+
 function loadPosts(): Post[] {
   const postsDir = path.join(ROOT, "posts");
   if (!fs.existsSync(postsDir)) {
@@ -49,7 +55,7 @@ function loadPosts(): Post[] {
       const description = String(data.description ?? "");
       const content = marked(rawContent) as string;
 
-      return { slug, title, date, tags, description, content, rawContent };
+      return { slug, title, date, tags, description, content, rawContent, readingTime: calculateReadingTime(rawContent) };
     })
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }

@@ -6,6 +6,7 @@ export interface Post {
   description: string;
   content: string; // rendered HTML
   rawContent: string; // raw markdown body
+  readingTime: number;
 }
 
 export interface SiteConfig {
